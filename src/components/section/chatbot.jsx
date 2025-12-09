@@ -3,7 +3,7 @@ import React, { useState, useRef, useEffect, useCallback, useMemo } from "react"
 import { Send, Clock, MessageSquare, Loader2, X } from "lucide-react";
 import Head from "next/head";
 import ShinyText from "@/components/ui/ShinyText";
-import Aurora from "@/components/ui/Aurora";
+import Cubes from "@/components/ui/Cubes";
 import SplitText from "@/components/ui/SplitText";
 
 // 🌟 MARKDOWN IMPORTS 🌟
@@ -15,7 +15,7 @@ import remarkGfm from "remark-gfm";
 const ASHMEET_CHAT_API_URL = `https://chat-with-me-seven-sandy.vercel.app/api/chat`;
 const ASHMEET_ASSISTANT_IMAGE_URL = "/ashmeetprofile.png";
 const ASHMEET_USER_IMAGE_URL = "https://placehold.co/40x40/60a5fa/ffffff?text=U";
-const ASHMEET_ASSISTANT_NAME = "Ashmeet personal assistant";
+const ASHMEET_ASSISTANT_NAME = "Himanshu AI";
 const ASHMEET_MAX_INPUT_WORDS = 500;
 const TYPING_INDICATOR_MESSAGE_ID = "typing-indicator"; // Fixed ID for typing indicator
 const ANIMATION_INTERVAL = 5000; // 5 seconds for SplitText re-animation
@@ -67,7 +67,7 @@ const AshmeetChatMessage = React.memo(({
   // --- STYLING FOR CHAT BUBBLES ---
   const botAvatarClasses = "w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-gray-700 ";
   // 💡 ADDED SHADOW-LG FOR MAGNIFICENT EFFECT
-  const botBubbleClasses = "bg-gray-100 text-gray-800 dark:bg-black dark:text-gray-100 p-1 pl-10 rounded-xl rounded-tl-[50px] shadow-lg text-sm";
+  const botBubbleClasses = "bg-gray-100 text-black dark:bg-gray-100 backdrop-blur  p-1 pl-10 rounded-xl rounded-tl-[50px] shadow-lg text-sm";
   const userAvatarClasses = "w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-gray-700 ";
   // 💡 ADDED SHADOW-LG FOR MAGNIFICENT EFFECT
   const userBubbleClasses = "bg-blue-600 text-white p-2 pr-10 rounded-xl rounded-tr-[50px] shadow-lg";
@@ -93,7 +93,7 @@ const AshmeetChatMessage = React.memo(({
           />
         </div>
         <div
-          className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full ring-2 ${
+          className={`absolute bottom-0 left-0 w-2.5 h-2.5 rounded-full ring-2 ${
             isBot
               ? isOnline
                 ? "bg-green-500 ring-white dark:ring-gray-700"
@@ -481,57 +481,12 @@ const AshmeetChatInterface = ({ onClose, isDarkMode }) => {
 
   return (
     <>
-      <style jsx global>{`
-        /* WOW Send Button Styling */
-        .ashmeet-wow-send-button {
-          background-image: linear-gradient(145deg, #6366f1, #a855f7);
-          color: white;
-          transition: all 0.2s ease-in-out;
-        }
-        .ashmeet-wow-send-button:hover:not(:disabled) {
-          background-image: linear-gradient(145deg, #4f46e5, #9333ea);
-          transform: scale(1.05);
-        }
-        .ashmeet-wow-send-button:disabled {
-          background-image: linear-gradient(145deg, #9ca3af, #d1d5db);
-          color: #4b5563;
-          box-shadow: none;
-        }
-        .dark .ashmeet-wow-send-button {
-          background-image: linear-gradient(145deg, #7c3aed, #a855f7);
-        }
-        .dark .ashmeet-wow-send-button:hover:not(:disabled) {
-          background-image: linear-gradient(145deg, #6d28d9, #9333ea);
-        }
-        
-        /* Custom Scrollbar for Chat Area (Prevents scrollbar lag/jump) */
-        .injected-scrollbar {
-            /* For Firefox */
-            scrollbar-width: thin;
-            scrollbar-color: #9ca3af #f3f4f6;
-        }
-        .injected-scrollbar::-webkit-scrollbar {
-            width: 8px;
-        }
-        .injected-scrollbar::-webkit-scrollbar-track {
-            background: ${isDarkMode ? '#000' : '#f3f4f6'}; /* Match background */
-        }
-        .injected-scrollbar::-webkit-scrollbar-thumb {
-            background-color: ${isDarkMode ? '#4b5563' : '#9ca3af'}; /* Darker in dark mode */
-            border-radius: 20px;
-            border: 2px solid ${isDarkMode ? '#000' : '#f3f4f6'};
-        }
-        
-        /* 💡 MOBILE BOTTOM CLEARANCE FIX: For safe area padding on iOS/modern mobiles */
-        .pb-safe-or-4 {
-          padding-bottom: max(1rem, env(safe-area-inset-bottom)); /* Use 1rem (p-4) or safe area, whichever is larger */
-        }
-      `}</style>
+    
 
       {/* 💡 Added pb-4 for mobile bottom clearance */}
       <div className="flex flex-col h-full antialiased pb-4 md:pb-0"> 
         {/* HEADER */}
-        <header className="sticky top-0 z-50 flex items-center justify-between py-4 px-3 bg-white/70 dark:bg-black/80 backdrop-blur-md transition duration-300 ">
+        <header className="sticky top-0 z-50 flex items-center justify-between py-4 px-3 bg-white/70 dark:bg-[#695778] backdrop-blur-md transition duration-300 ">
           <div className="flex items-center space-x-2 pl-1">
             <div className="relative">
               <img
@@ -546,7 +501,7 @@ const AshmeetChatInterface = ({ onClose, isDarkMode }) => {
               />
               {/* Online Dot */}
               <div
-                className={`absolute bottom-0 right-0 w-2 h-2 rounded-full ${
+                className={`absolute bottom-0 left-0 w-2 h-2 rounded-full ${
                   isAssistantOnline ? "bg-green-500" : "bg-red-500"
                 }`}
                 title={isAssistantOnline ? "Online" : "Offline"}
@@ -628,7 +583,7 @@ const AshmeetChatInterface = ({ onClose, isDarkMode }) => {
                         />
                       </div>
                       <div
-                        className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 ring-2 ring-white dark:ring-gray-700`}
+                        className={`absolute bottom-0 left-0 w-2.5 h-2.5 rounded-full bg-green-500 ring-2 ring-white dark:ring-gray-700`}
                         title="Online"
                       />
                     </div>
@@ -648,11 +603,11 @@ const AshmeetChatInterface = ({ onClose, isDarkMode }) => {
         <form
           onSubmit={handleAshmeetSend}
     
-          className="sticky bottom-0 z-50 p-1 mx-3 bg-gray-100/0 dark:bg-black/0 backdrop-blur-none transition duration-300 pb-safe-or-4 md:pb-1"
+          className="sticky  z-50 p-1 mx-3 bg-gray-100/0 dark:bg-black/0 backdrop-blur-none transition duration-300 pb-safe-or-4 md:pb-1  "
         >
           {/* Input Container */}
           <div
-            className={`relative flex items-center border-t-2 border-l-2 border-r-2 space-x-2 bg-white dark:bg-black p-1 rounded-xl shadow-lg ${
+            className={`relative flex items-center space-x-2 bg-[#695778] dark:bg-white p-1 rounded-xl -mt-30 md:mt-0 shadow-lg ${
               isInputTooLong ? "border-2 border-red-500" : "border-gray-200 dark:border-gray-800"
             }`}
           >
@@ -669,7 +624,7 @@ const AshmeetChatInterface = ({ onClose, isDarkMode }) => {
                     }
                 }}
                 placeholder="Ask me about my work..."
-                className="flex-grow py-1.5 px-3 border-none focus:outline-none bg-transparent dark:text-gray-100 text-gray-800 transition duration-150 rounded-lg resize-none overflow-y-hidden [color-scheme:light]"
+                className="flex-grow py-1.5  px-3 border-none focus:outline-none bg-transparent dark:text-gray-900 text-gray-100 transition duration-150 rounded-lg resize-none overflow-y-hidden [color-scheme:light]"
                 disabled={isLoading}
             />
 
@@ -691,7 +646,7 @@ const AshmeetChatInterface = ({ onClose, isDarkMode }) => {
             </button>
           </div>
           {/* Word Count Indicator */}
-          <div className="absolute -bottom-6 right-1 text-xs text-gray-500 dark:text-gray-400">
+          <div className="absolute  left-1 text-xs text-gray-500 dark:text-gray-400">
             {wordCount}/{ASHMEET_MAX_INPUT_WORDS} words
             {isInputTooLong && <span className="ml-1 text-red-500">(Max Limit Reached)</span>}
           </div>
@@ -764,13 +719,13 @@ export default function AshmeetChatbotWidget() {
 
       return `
         fixed z-[99] transition-all duration-500 ease-in-out
-        bg-white/90 dark:bg-black backdrop-blur-xl flex flex-col overflow-hidden
+        bg-white/90 dark:bg-[#695778] backdrop-blur-xl flex flex-col overflow-hidden
         ${isVisible}
         inset-0 w-full h-screen rounded-none
         ${mobileSlide}
         
         /* Desktop (md:): Fixed position, slides B to T. */
-        md:inset-auto md:bottom-0 md:right-4 md:w-full md:max-w-lg md:h-[550px] md:rounded-t-xl sm:rounded-none md:translate-x-0
+        md:inset-auto md:bottom-0 md:left-14 md:w-full md:max-w-lg md:h-[550px] md:rounded-t-xl sm:rounded-none md:translate-x-0
         ${desktopSlide}
       `;
   }, [isOpen]);
@@ -781,8 +736,8 @@ export default function AshmeetChatbotWidget() {
         : "translate-x-0 opacity-100 cursor-pointer";
 
       return `
-        fixed z-50 flex md:hidden right-0 top-1/2 transform -translate-y-1/2 
-        p-2 rounded-l-xl flex-col items-center justify-center space-y-1 text-sm
+        fixed z-50 flex md:hidden left-0 top-1/2 transform -translate-y-1/2 
+        p-2 rounded-r-xl flex-col items-center justify-center space-y-1 text-sm
         bg-transparent text-black dark:text-white transition-all duration-500 ease-in-out 
         hover:scale-[1.03] shadow-lg
         ${isVisible}
@@ -795,7 +750,7 @@ export default function AshmeetChatbotWidget() {
         : "translate-y-0 opacity-100 cursor-pointer";
 
       return `
-        fixed z-50 hidden md:flex items-center bottom-0 right-4 px-6 py-3 rounded-t-lg 
+        fixed z-50 hidden md:flex items-center bottom-0 left-14 px-6 py-3 rounded-t-lg 
         bg-transparent text-black dark:text-white shadow-lg transition-all duration-500 ease-in-out 
         hover:scale-[1.03]
         ${isVisible}
@@ -824,15 +779,9 @@ export default function AshmeetChatbotWidget() {
         title="Open Chatbot"
       >
         <MessageSquare className="w-5 h-5" />
-        <ShinyText
-          text={
-            <span className="font-semibold whitespace-nowrap [writing-mode:vertical-rl] rotate-180">
-              Let's Chat
-            </span>
-          }
-          speed={5}
-          className="text-white"
-        />
+        <span className="font-semibold whitespace-nowrap [writing-mode:vertical-rl] rotate-0">
+              Discuss
+        </span>
       </button>
 
       {/* Desktop/Tablet Trigger Button */}
@@ -842,35 +791,37 @@ export default function AshmeetChatbotWidget() {
         title="Open Chatbot"
       >
         <MessageSquare className="w-5 h-5 mr-2" />
-        <ShinyText
-          text={
-            <span className="text-base font-semibold whitespace-nowrap">
-              Let's Chat
+        <span className="text-base font-semibold whitespace-nowrap">
+              Discuss
             </span>
-          }
-          speed={3}
-          className="text-white"
-        />
       </button>
 
       {/* The Sliding Modal Container */}
       <div className={modalClasses}>
         {/* 🌟 AURORA BACKGROUND LAYER (Only render in Dark Mode) 🌟 */}
         {isDarkMode && (
-          <div className="absolute inset-0 z-0 opacity-70">
-            <Aurora
-              lineColor="#0ca6bbff"
-              backgroundColor="rgba(0, 0, 0, 0)"
-              waveSpeedX={0.02}
-              waveSpeedY={0.01}
-              waveAmpX={40}
-              waveAmpY={20}
-              friction={0.9}
-              tension={0.01}
-              maxCursorMove={120}
-              xGap={28}
-              yGap={20}
-            />
+          <div className="absolute inset-0 z-0 opacity-70 h-[100vh] w-[100%]">
+              <Cubes 
+
+    gridSize={10}
+
+    maxAngle={60}
+
+    radius={4}
+
+    borderStyle="2px dashed #ff006fff"
+
+    faceColor="#1a1a2e"
+
+    rippleColor="#dd00ffff"
+
+    rippleSpeed={1.5}
+
+    autoAnimate={true}
+
+    rippleOnClick={true}
+
+  />
           </div>
         )}
 

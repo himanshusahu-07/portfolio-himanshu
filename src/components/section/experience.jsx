@@ -59,8 +59,8 @@ const TechStackIcon = ({ name, status }) => {
 
   const classes = `text-xs font-mono px-2 py-0.5 rounded-sm text-shadow-lg   ${
     isCurrent
-      ? "bg-green-50 text-black border border-dashed border-black shadow-inner-md"
-      : "bg-gray-100 dark:bg-gray-300 text-black border border-dashed border-black"
+      ? "bg-green-50 text-black  "
+      : "bg-gray-100 dark:bg-gray-300 text-black "
   } flex items-center transition-colors`;
 
   return (
@@ -81,7 +81,7 @@ const NavigationButton = ({ currentView, setView }) => {
 
   const targetView = isExperienceView ? "education" : "experience";
 
-  const classes = `bg-transparent  hover:bg-gray-200 dark:bg-black  dark:hover-border-2 transition-colors rounded-sm inline-flex items-center justify-center h-10 px-6 font-medium tracking-wide 
+  const classes = `bg-transparent  hover:bg-gray-200   dark:hover-border-2 transition-colors rounded-sm inline-flex items-center justify-center h-10 px-6 font-medium tracking-wide 
     text-black
         transition duration-200 rounded-lg  
         dark:text-white`;
@@ -304,7 +304,7 @@ export default function Timeline() {
   const isExperienceView = currentView === "experience";
 
   return (
-    <div className="w-full font-sans pb-10">
+    <div className="w-full font-sans mt-20">
       <section id={currentView} className="mb-16">
         <p className="text-[10px] uppercase tracking-wider text-gray-400 mb-1">
           {isExperienceView ? "Professional" : "Academics"}

@@ -58,7 +58,7 @@ export default function Hero() {
         return (
           <span
             key={tech.name}
-            className="inline-flex items-center bg-gray-100 dark:bg-gray-100 text-gray-900 dark:text-gray-900 px-1 rounded text-sm font-semibold mx-1 border border-dashed border-gray-400 text-shadow-lg"
+            className="inline-flex items-center bg-gray-100 dark:bg-gray-200 text-gray-900 dark:text-gray-900 px-1 rounded text-sm font-semibold mx-1  border-gray-400 text-shadow-lg"
           >
             {IconJsx}
             {tech.name}
@@ -119,7 +119,7 @@ export default function Hero() {
   return (
     <section id="home" >
       {/* Greeting */}
-      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight ">
+      <h1 className="text-2xl sm:text-3xl  pt-10 lg:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight ">
         <ShinyText
           text={greeting}
           disabled={false}
@@ -129,35 +129,17 @@ export default function Hero() {
       </h1>
       {/* Name and Title */}
       <h1 className="text-xl mb-10 sm:text-2xl lg:text-3xl font-extrabold text-gray-900 dark:text-white leading-tight mb-4">
-        <ShinyText
-          text={name_and_title}
-          disabled={false}
-          speed={3}
-          className="custom-class"
-        />
+       {name_and_title}
       </h1>
+      
 
       <div className="flex flex-col-reverse md:flex-col lg:flex-row items-center lg:items-stretch justify-between gap-10 lg:gap-16">
         {/* RIGHT SECTION — Image Card and Links */}
-        <div className="flex flex-col items-center lg:items-end gap-4 w-full lg:w-auto">
-          <ElectricBorder
-            color={image_card.electric_border.color}
-            speed={image_card.electric_border.speed}
-            chaos={image_card.electric_border.chaos}
-            thickness={image_card.electric_border.thickness}
-          >
-            <div className="bg-white dark:bg-gray-900 rounded-xl overflow-hidden">
-              <Image
-                src={image_card.src}
-                alt={image_card.alt}
-                height={image_card.height}
-                width={image_card.width}
-                className="object-cover shadow-inner z-[-1]"
-              />
-            </div>
-          </ElectricBorder>
-
-          {/* Buttons below image */}
+         <div className="flex flex-col justify-center items-start flex-1 text-left ">
+          <p className="text-sm sm:text-base lg:text-lg text-gray-600 dark:text-gray-400 leading-loose mb-8 max-w-2xl">
+            {renderDescription()}
+          </p>
+            {/* Buttons below image */}
           <div className="flex flex-wrap justify-center lg:justify-end w-full gap-4 mt-4">
             {call_to_actions.map((action) => {
               // action must contain: { label: string, icon_name: string, href: string }
@@ -178,7 +160,7 @@ export default function Hero() {
                   target={isExternal ? "_blank" : undefined} // Open in new tab if external
                   rel={isExternal ? "noopener noreferrer" : undefined} // Security for new tabs
                   // The button classes now apply to the <a> tag
-                  className="px-6 py-3 rounded-xl text-sm sm:text-base font-semibold backdrop-blur-md bg-gray-300/30 dark:bg-gray-800/30 text-gray-900 dark:text-gray-100 hover:bg-gray-300/40 dark:hover:bg-gray-700/40 transition-all duration-300 shadow-inner text-shadow-md inline-flex items-center"
+                  className="px-6 py-3 rounded-xl text-sm sm:text-base font-semibold backdrop-blur-md bg-gray-300/30 dark:bg-gray-300/30 text-gray-900 dark:text-gray-100 hover:bg-gray-100/40 dark:hover:bg-gray-100/20 transition-all duration-300   inline-flex items-center"
                 >
                   {/* Place icon before text for 'Download CV', after for 'Connect' */}
                   {action.label !== "Community" && (
@@ -193,11 +175,18 @@ export default function Hero() {
             })}
           </div>
         </div>
+        <div className="flex flex-col items-center lg:items-end gap-4 w-full lg:w-auto">
+           <div className="bg-white dark:bg-gray-900 rounded-xl overflow-hidden">
+              <Image
+                src={image_card.src}
+                alt={image_card.alt}
+                height={image_card.height}
+                width={image_card.width}
+                className="object-cover z-[-1]"
+              />
+            </div>
 
-        <div className="flex flex-col justify-center items-start flex-1 text-left ">
-          <p className="text-sm sm:text-base lg:text-lg text-gray-600 dark:text-gray-400 leading-loose mb-8 max-w-2xl">
-            {renderDescription()}
-          </p>
+        
         </div>
       </div>
     </section>

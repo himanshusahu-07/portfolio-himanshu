@@ -389,81 +389,19 @@ export default function About() {
                             </div>
                         </div>
 
-                        {/* stats grid */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-center md:text-left">
-                            <div className="rounded-lg p-3 bg-white/6 dark:bg-white/4 border border-white/5">
-                                <div className="text-xs text-gray-500 uppercase">TCT</div>
-                                <div className="mt-2 text-xl font-bold tracking-tight text-indigo-600 dark:text-indigo-300">
-                                    {totalTimeToday}
-                                </div>
-                                <div className="text-[10px] text-gray-500 mt-1">{lastRequestedDate}</div>
-                            </div>
-
-                            <div className="rounded-lg p-3 bg-white/6 dark:bg-white/4 border border-white/5">
-                                <div className="text-xs text-gray-500 uppercase">Current</div>
-                                <div className="mt-2 flex items-center gap-3">
-                                    <div className="flex items-center gap-2">
-                                        <span className={`inline-block w-3 h-3 rounded-sm ${cursorStatus === 'Online' ? 'bg-green-500' : cursorStatus === 'Offline' ? 'bg-gray-500' : 'bg-red-500'}`} />
-                                        <div>
-                                            <div className="text-xs  font-semibold">{currentProject}</div>
-                                            <div className="text-[11px] text-gray-500">{lastActivityAt ? toLocalTimeString(lastActivityAt / 1000) : '—'}</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                {cursorStatus === "Online" && timeToOffline > 0 && (
-                                    <div className="mt-2 text-[11px] text-rose-500 font-mono">
-                                        Inactivity: {formatCountdown(timeToOffline)}
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Projects mini-timeline */}
-                        <div className="mt-6">
-                            <div className="flex items-center justify-between mb-2">
-                                <div className="text-xs text-gray-500">Top {topProjectsLength(topProjects => topProjects.length)}</div>
-                            </div>
-
-                            <div className="space-y-2 ">
-                                {topProjects.length === 0 ? (
-                                    <div className="text-xs text-gray-500">No activity recorded</div>
-                                ) : (
-                                    topProjects.map((p, idx) => {
-                                        const widthPct = Math.max(6, Math.round((p.duration / maxDuration) * 100));
-                                        const colors = ['from-indigo-400 to-cyan-400', 'from-pink-400 to-rose-400', 'from-emerald-400 to-lime-400', 'from-yellow-400 to-orange-400', 'from-sky-400 to-indigo-400'];
-                                        const color = colors[idx % colors.length];
-                                        return (
-                                            <div key={p.project} className="flex items-center gap-3">
-                                                <div className="w-28 text-xs text-gray-600 dark:text-gray-400">{p.project}</div>
-                                                <div className="flex-1 bg-white/5 rounded-sm h-3 overflow-hidden relative">
-                                                    <div
-                                                        className={`absolute left-0 top-0 h-3 rounded-sm bg-gradient-to-r ${color}`}
-                                                        style={{ width: `${widthPct}%`, transition: 'width 600ms ease' }}
-                                                        title={`${secondsToHuman(Math.round(p.duration))}`}
-                                                    />
-                                                </div>
-                                                <div className="w-16 text-xs text-right text-gray-500">{secondsToHuman(Math.round(p.duration))}</div>
-                                            </div>
-                                        );
-                                    })
-                                )}
-                            </div>
-                        </div>
                     </div>
                 </div>
 
-                <div className="w-full mt-6">
-                    {/* Skills / Logo loop */}
-                    <div className="mt-6">
-                        <h4 className="text-sm font-bold mb-3 text-gray-700 dark:text-gray-300">Skills</h4>
+                 {/* stats grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-center md:text-left">
+                           <h4 className="text-sm font-bold mb-3 text-gray-700 dark:text-gray-300 ">Skills</h4>
                         <div style={{ height: "64px", overflow: "hidden" }}>
                             <LogoLoop logos={techLogos} speed={80} direction="left" logoHeight={48} gap={80} pauseOnHover />
                         </div>
-                    </div>
-                </div>
+                        </div>
 
                 {/* Contributions summary */}
-                <div className="mb-10 rounded-2xl backdrop-blur-md bg-white/8 dark:bg-black/10 p-4">
+                <div className="mb-10 rounded-2xl backdrop-blur-md bg-transparent p-4 " >
                     <div className="flex items-center justify-between mb-3">
                         <div>
                             <h4 className="text-sm font-bold text-gray-700 dark:text-gray-300">GitHub Activity</h4>

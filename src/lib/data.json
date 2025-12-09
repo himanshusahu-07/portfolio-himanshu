@@ -1,15 +1,15 @@
 {
   "profile": {
-    "githubUsername": "ashmeet07",
+    "githubUsername": "himanshusahu-07",
     "profileImageUrl": "http://localhost:3000/_next/image?url=%2Fippo.jpeg&w=640&q=75",
-    "introduction": "I'm a passionate python developer with a strong background in **Development(DevOps)** and software engineering. I love building scalable web applications and exploring new technologies."
+    "introduction": "I'm a passionate python developer with a strong background in Development(DevOps) and software engineering. I love building scalable web applications and exploring new technologies."
   },
   "external": {
     "heatmapUrlTemplate": "https://github-readme-activity-graph.vercel.app/graph?username={GITHUB_USERNAME}&theme=react&hide_border=true&area=true&custom_title="
   },
   "socialLinks": {
-    "twitter": "https://x.com/ashmeet07",
-    "github": "https://github.com/ashmeet07"
+    "twitter": "",
+    "github": "https://github.com/himanshusahu-07"
   },
   "skills": {
     "techLogos": [
@@ -91,32 +91,33 @@
   "timelineItems": [
   {
     "type": "experience",
-    "company": "Logistiex",
-    "position": "Software Engineer Intern",
-    "date": "Oct 2025 - Present",
-    "location": "Remote / Delhi, India",
-    "description": "Developing FastAPI-based RESTful APIs and production-ready services to enable product integrations with LLMs and third-party platforms.\nDesigned and implemented secure integration patterns for generative-AI workflows, including notebooks → API conversions and model orchestration.\nBuilt and maintained webhook/connectors for messaging integrations (WhatsApp) and implemented restrictive access controls to protect sensitive operations.\nTesting services and deployed prototypes to Cloud Run; collaborated with cross-functional product teams to ship end-to-end features.",
+    "company": " Edunet Foundation",
+    "position": "Artificial Intelligence Intern",
+    "date": "Dec 2024 – Jan 2025",
+    "location": "Remote /  India",
+    "description": "Contributed to real-world AI projects by building ML models. Cleaned and processed large datasets, applied feature selection, and trained models using Scikit-learn. Worked collaboratively with Git and Jupyter. Participated in end-to-end ML pipeline development and created chatbot",
     "technologies": {
       "workingOn": [
-        "FastAPI",
         "Python",
-        "Gen-AI",
-        "Cloud Run",
-        "Docker",
-        "Google Cloud"
+        "Scikit-learn",
+        "Pandas",
+        "NumPy",
+        "Jupyter",
+        "Git"
       ]
     },
-    "icon": "https://media.licdn.com/dms/image/v2/C4D0BAQH3bbqytgjD-Q/company-logo_200_200/company-logo_200_200/0/1630524426845/logistiex_logo?e=2147483647&v=beta&t=tlQry8Tgy3BUwVAMydmrDbGI3lCoxZH9tdqdhj7k94Y",
+
+    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl2ZZUk4_e24LtClm0Sr9IIF5kPM9HV9irhg&s",
     "color": "text-blue-500",
     "socialUrl": null
   },
   {
     "type": "experience",
-    "company": "Tech Analogy",
-    "position": "MRA Intern",
-    "date": "Jan 2023 - Mar 2023",
-    "location": "Remote / Ahmedabad, Gujarat",
-    "description": "Conducted market research and SWOT analysis focused on higher education in Tamil Nadu  identified and profiled 400+ engineering colleges for strategic reporting.\nBuilt ETL pipelines to collect data from public sources using the requests library and BeautifulSoup for HTML parsing and validation.\nDesigned and delivered interactive Tableau dashboards and Excel-based reports to visualize findings and support data-driven decisions.",
+    "company": "TechnoHacks EduTech",
+    "position": "Java Development Intern",
+    "date": "June 2024 – Aug 2024",
+    "location": "Remote / India",
+    "description": "Built ETL pipelines to collect data from public sources using the requests library and BeautifulSoup for HTML parsing and validation.\nDesigned and delivered interactive Tableau dashboards and Excel-based reports to visualize findings and support data-driven decisions.",
     "technologies": {
       "workedOn": [
         "Python",
@@ -126,31 +127,14 @@
         "Excel"
       ]
     },
-    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpX9hU3Yb64hBvQ5mVMOW3QM97sbnv5v093UDdCY3ux1D7powjI3a5jke0edPB0uhiOys&usqp=CAU",
+    "icon": "https://media.licdn.com/dms/image/v2/C560BAQHbRc4KalclmA/company-logo_200_200/company-logo_200_200/0/1676715857373?e=2147483647&v=beta&t=XUYYqixCLqqWCiNLro3MdZH-mHvqFl3yJ5D9blVH_Mk",
     "color": "text-green-500",
     "socialUrl": "https://shopify.com"
   },
-  {
-    "type": "experience",
-    "company": "Nettv4u",
-    "position": "Data Researcher Intern",
-    "date": "Sep 2022 - Oct 2022",
-    "location": "Remote / Chennai, India",
-    "description": "Performed library and web research to collect and validate television serial metadata for Nettv4u's catalog.\nAutomated Wikipedia scraping workflows and consolidated results into Excel data sources validated serial details against Nettv4u pages to ensure accuracy.\nDeveloped internal data validation routines and documentation to improve the reliability of the content ingestion pipeline.",
-    "technologies": {
-      "workedOn": [
-        "Python",
-        "WikiPedia",
-        "Excel"
-      ]
-    },
-    "icon": "https://media.glassdoor.com/sqll/1819984/nettv4u-squarelogo-1533211136312.png",
-    "color": "text-gray-700",
-    "socialUrl": "https://nettv4u.com"
-  },
+ 
     {
       "type": "education",
-      "institution": "DAVV University",
+      "institution": "RGPV University",
       "degree": "Master's of Computer Applications",
       "date": "2024-2026",
       "location": "Indore",
@@ -169,7 +153,7 @@
   ],
   "hero": {
     "greeting": "Hi, I'm",
-    "name_and_title": "Ashmeet Singh — A Python Devloper.",
+    "name_and_title": "Himanshu Sahu — A Python Devloper.",
     "description": "I build robust, high-performance APIs and intelligent agents using Python and FastAPI and managing CI/CD pipelines for seamless delivery. Passionate about SaaS, driven by a keen eye for building product.",
     "technologies": [
       {
@@ -190,8 +174,8 @@
       }
     ],
     "image_card": {
-      "src": "/ashmeetprofile.png",
-      "alt": "Ashmeet Singh's Profile photo",
+      "src": "/himanshuprofile.jpg",
+      "alt": "Himanshu sahu's Profile photo",
       "height": 250,
       "width": 250,
       "electric_border": {
@@ -205,7 +189,7 @@
       {
         "label": "CV",
         "icon_name": "Download",
-        "href": "https://drive.google.com/file/d/1YhRMnjpCZG2uGOV4mFihFwIzLv1ccFFt/view"
+        "href": "https://drive.google.com/file/d/1o4RnTQi82yT1kTfJu1j3lulCXW-40EzD/view?usp=drivesdk"
       },
       {
         "label": "Community",

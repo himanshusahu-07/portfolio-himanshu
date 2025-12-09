@@ -1,7 +1,6 @@
 import { Poppins } from "next/font/google";
 import "./globals.css";
 
-import GhostCursorEffect from "@/components/ui/GhostCursor";
 import { Analytics } from "@vercel/analytics/next";
 
 const poppins = Poppins({
@@ -25,8 +24,6 @@ export default function RootLayout({ children }) {
       <body className={`${poppins.variable} font-sans antialiased`}>
         {children}
 
-        {/* Cursor effect (client component handled in its own file) */}
-        <GhostCursorEffect />
 
         {/* ✔ Correct placement for Vercel Analytics */}
         <Analytics />

@@ -387,14 +387,14 @@ export default function BookingApp() {
 
     return (
         // Main wrapper
-        <div className="font-sans antialiased bg-transparent min-h-screen flex flex-col items-center justify-center">
+        <div className="font-sans antialiased bg-transparent min-h-[60vh] flex flex-col items-center justify-center">
             
             {/* Main Page Content */}
             <h1 className="text-2xl font-extrabold text-gray-300 dark:text-white mb-4 text-center leading-snug tracking-tight">
                 Hi, you scrolled this far, let's have a talk.
             </h1>
-            <p className="text-md text-gray-700 mb-12 text-center max-w-2xl font-medium">
-                Book a focused 30-minute session to define objectives and outline strategic next steps.
+            <p className="text-md text-gray-300 dark:text-white mb-12 text-center max-w-2xl font-medium">
+                Book a session to define objectives and outline strategic next steps.
             </p>
             
             <div className="relative group "> 
@@ -404,7 +404,7 @@ export default function BookingApp() {
                     className="relative flex items-center space-x-2 px-8 py-3.5 hover:underline text-black dark:text-white rounded-xl transition duration-300 transform hover:scale-[1.03] font-bold text-lg " 
                 >
                     <PhoneCallIcon size={24} className="text-white underline" />
-                    <span>{isCalReady ? 'Lets Meet' : 'Loading Scheduler...'}</span>
+                    <span>{isCalReady ? 'Schedule a Meet' : 'Loading Scheduler...'}</span>
                 </button>
             </div>
             

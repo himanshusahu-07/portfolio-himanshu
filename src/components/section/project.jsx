@@ -124,7 +124,7 @@ const ProjectCard = ({ project }) => {
             {/* decorative glow / blurred background (behind card) */}
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-1 rounded-tl-[100px] rounded-br-[100px] transform-gpu blur-3xl"
+                className="pointer-events-none absolute -inset-1 transform-gpu blur-3xl"
                 style={{
                     background:
                         'radial-gradient(600px 200px at 10% 10%, rgba(99,102,241,0.12), transparent 15%), radial-gradient(400px 160px at 90% 90%, rgba(16,185,129,0.06), transparent 15%)'
@@ -142,11 +142,8 @@ const ProjectCard = ({ project }) => {
                 {/* card */}
                 <div
                     // ✅ KEEP the exact cutout shape classes
-                    className={`overflow-hidden bg-white dark:bg-[#1f1f1f] rounded-tl-[100px] rounded-br-[100px]  flex flex-col`}
-                    // premium layered shadows using Tailwind arbitrary shadows
-                    style={{
-                        boxShadow: `0 1px 2px rgba(2,6,23,0.18), 0 30px 60px rgba(2,6,23,0.12), inset 0 2px 8px rgba(255,255,255,0.02)`,
-                    }}
+                    className={`overflow-hidden bg-white dark:bg-[#1f1f1f]  rounded-sm flex flex-col`}
+                    // premium layered shadows using Tailwind arbitrary 
                 >
                     {/* subtle inner border accent */}
                     <div className="absolute inset-0 pointer-events-none rounded-tl-[100px] rounded-br-[100px] " style={{
@@ -155,7 +152,7 @@ const ProjectCard = ({ project }) => {
 
                     {/* Project Image Container */}
                     <div 
-                        className="aspect-video overflow-hidden p-4 relative bg-gradient-to-br from-white to-blue-200 dark:from-black dark:via-black dark:to-indigo-200 dark:backdrop-blur-lg"
+                        className="aspect-video overflow-hidden p-4 relative bg-transparent dark:backdrop-blur-lg"
                     >
                         {/* Image Wrapper for Bottom Alignment and Animation */}
                         <motion.div
@@ -214,7 +211,7 @@ const ProjectCard = ({ project }) => {
                         </p>
                         
                         <div className="mt-auto pb-2 ">
-                            <div className="flex flex-wrap gap-2">
+                            <div className="flex flex-wrap gap-2 items-right justify-end">
                                 {project.technologies.map((tech) => {
                                     if (!IconMap[tech]) return null;
 
@@ -222,7 +219,7 @@ const ProjectCard = ({ project }) => {
                                         <div 
                                             key={tech}
                                             title={tech}
-                                            className="p-1 rounded bg-white/5 dark:bg-white/3"
+                                            className="p-1 rounded bg-white/5 dark:bg-white/3 "
                                         >
                                             <ProjectTechnologyIcon name={tech} className="w-5 h-5 opacity-90" />
                                         </div>
